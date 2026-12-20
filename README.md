@@ -11,7 +11,7 @@ I built this to turn dense lecture PDFs, scans, and notes — especially Arabic,
   <img src="screenshots/classroom-syriac.png" width="49%" alt="Syriac classroom" />
 </p>
 
-> **University context:** Built while studying **[YOUR DEGREE / PROGRAMME]** at **[YOUR UNIVERSITY]**, **[SEMESTER / YEAR]**.  
+> **University context:** Built while studying Hebrew at the **Faculty of Languages and Translation, Al-Azhar University** (enrolled August 2025, expected graduation 2029).  
 > See [docs/university-context.md](docs/university-context.md) for the full write-up.
 
 ---
@@ -133,12 +133,14 @@ See [docs/verification.md](docs/verification.md) for the full checklist. Highlig
 
 ## University context
 
-Fill in [docs/university-context.md](docs/university-context.md) with:
+- **University:** Al-Azhar University
+- **Faculty:** Faculty of Languages and Translation
+- **Field of study:** Hebrew
+- **Enrolled:** August 2025
+- **Expected graduation:** 2029
+- **Location:** Qaha, Qalyubia, Egypt
 
-- University, degree, course/module, semester/year.
-- The specific study problem you were solving.
-- What you built and what you learned.
-- Any screenshots, grades, or supervisor feedback you want to include.
+See [docs/university-context.md](docs/university-context.md) for the full write-up.
 
 ## Repository layout
 

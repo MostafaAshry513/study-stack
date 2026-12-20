@@ -3,13 +3,13 @@
 Copy this into a repository named after your GitHub username.
 
 ```markdown
-# Hi, I'm [YOUR NAME]
+# Hi, I'm Mostafa Ashry
 
 I build practical tools for learning, especially for multilingual study material.
 
 ## Featured project
 
-### [StudyStack](https://github.com/[YOUR_USERNAME]/study-stack)
+### [StudyStack](https://github.com/MostafaAshry513/study-stack)
 
 A local-first AI classroom for multilingual university study materials.
 
@@ -19,7 +19,7 @@ A local-first AI classroom for multilingual university study materials.
 - Automatic best-fit voice casting for teachers and students.
 - Self-hosted, access-code protected, with self-healing services.
 
-![English classroom](https://raw.githubusercontent.com/[YOUR_USERNAME]/study-stack/main/screenshots/classroom-english.png)
+![English classroom](https://raw.githubusercontent.com/MostafaAshry513/study-stack/main/screenshots/classroom-english.png)
 
 ## What I work with
 
@@ -27,6 +27,6 @@ A local-first AI classroom for multilingual university study materials.
 
 ## Find me
 
-- Portfolio: [YOUR LINK]
-- Email: [YOUR EMAIL]
+- Portfolio: https://github.com/MostafaAshry513
+- Email: mostafaashry115@gmail.com
 ```

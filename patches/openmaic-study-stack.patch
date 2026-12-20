@@ -1,0 +1,500 @@
+--- a/lib/i18n/types.ts
++++ b/lib/i18n/types.ts
+@@ -2,7 +2,7 @@
+ 
+ export type Locale = (typeof supportedLocales)[number]['code'];
+ 
+-export const defaultLocale: Locale = 'zh-CN';
++export const defaultLocale: Locale = 'en-US';
+ 
+ /** A supported locale code exactly as given, or undefined for anything else. */
+ export function supportedLocaleOf(value: unknown): Locale | undefined {
+--- a/lib/i18n/workbench.ts
++++ b/lib/i18n/workbench.ts
+@@ -1019,4 +1019,4 @@
+   };
+ }
+ 
+-export const defaultWorkbenchTranslator = createWorkbenchTranslator('zh-CN');
++export const defaultWorkbenchTranslator = createWorkbenchTranslator('en-US');
+--- a/lib/i18n/locales.ts
++++ b/lib/i18n/locales.ts
+@@ -14,12 +14,12 @@
+  *   2. Add an entry here
+  */
+ export const supportedLocales = [
++  { code: 'en-US', label: 'English', shortLabel: 'EN' },
++  { code: 'ar-SA', label: 'العربية', shortLabel: 'AR' },
+   { code: 'zh-CN', label: '简体中文', shortLabel: 'CN' },
+   { code: 'zh-TW', label: '繁體中文', shortLabel: 'TW' },
+-  { code: 'en-US', label: 'English', shortLabel: 'EN' },
+   { code: 'ja-JP', label: '日本語', shortLabel: 'JA' },
+   { code: 'ru-RU', label: 'Русский', shortLabel: 'RU' },
+-  { code: 'ar-SA', label: 'العربية', shortLabel: 'AR' },
+   { code: 'pt-BR', label: 'Português (Brasil)', shortLabel: 'BR' },
+   { code: 'ko-KR', label: '한국어', shortLabel: 'KO' },
+   { code: 'es-MX', label: 'Español (México)', shortLabel: 'ES' },
+--- a/lib/document/mime.ts
++++ b/lib/document/mime.ts
+@@ -62,6 +62,7 @@
+   // Registered so the workbench material policy can accept it; no document
+   // provider handles it, so classic mode stays provider-rejected. (#1589)
+   { id: 'csv', mime: 'text/csv', extensions: ['.csv'], label: 'CSV' },
++  { id: 'html', mime: 'text/html', extensions: ['.html', '.htm'], label: 'HTML' },
+   { id: 'png', mime: 'image/png', extensions: ['.png'], label: 'PNG' },
+   {
+     id: 'jpeg',
+@@ -161,6 +162,8 @@
+   M.docx,
+   M.pptx,
+   M.xlsx,
++  M.html,
++  M.csv,
+   ...MINERU_IMAGE_MIMES,
+ ];
+ 
+--- a/lib/document/bundle.ts
++++ b/lib/document/bundle.ts
+@@ -1,8 +1,8 @@
+ import { MAX_PDF_CONTENT_CHARS, MAX_VISION_IMAGES } from '@/lib/constants/generation';
+ import type { DocumentSource, PdfImage } from '@/lib/types/generation';
+ 
+-export const MAX_DOCUMENT_BUNDLE_FILES = 5;
+-export const MAX_DOCUMENT_BUNDLE_TOTAL_SIZE_BYTES = 150 * 1024 * 1024;
++export const MAX_DOCUMENT_BUNDLE_FILES = 20;
++export const MAX_DOCUMENT_BUNDLE_TOTAL_SIZE_BYTES = 500 * 1024 * 1024;
+ 
+ const BASE_BUDGET_PER_DOCUMENT = 1500;
+ const RESERVED_BUDGET_RATIO = 0.4;
+--- a/lib/constants/generation.ts
++++ b/lib/constants/generation.ts
+@@ -4,7 +4,12 @@
+  */
+ 
+ // PDF content truncation limit (characters)
+-export const MAX_PDF_CONTENT_CHARS = 50000;
++export const MAX_PDF_CONTENT_CHARS = (() => {
++  const raw = process.env.OPENMAIC_MAX_MATERIAL_CHARS?.trim();
++  if (!raw) return 2_000_000;
++  const value = Number(raw);
++  return Number.isInteger(value) && value > 0 ? value : 2_000_000;
++})();
+ 
+ // Maximum number of images to send as vision content parts
+ export const MAX_VISION_IMAGES = 20;
+@@ -17,4 +22,4 @@
+ // route on both the multipart and asset-id forms and by the vision-image
+ // resolution (`resolveVisionImagesForPrompt`) so an oversized asset is
+ // rejected at `identify` — before any bytes are materialized.
+-export const MAX_EXTRACT_DOCUMENT_FILE_SIZE_BYTES = 50 * 1024 * 1024;
++export const MAX_EXTRACT_DOCUMENT_FILE_SIZE_BYTES = 200 * 1024 * 1024;
+--- a/packages/@openmaic/generation/src/constants.ts
++++ b/packages/@openmaic/generation/src/constants.ts
+@@ -1,2 +1,7 @@
+-export const MAX_PDF_CONTENT_CHARS = 50_000;
++export const MAX_PDF_CONTENT_CHARS = (() => {
++  const raw = process.env.OPENMAIC_MAX_MATERIAL_CHARS?.trim();
++  if (!raw) return 2_000_000;
++  const value = Number(raw);
++  return Number.isInteger(value) && value > 0 ? value : 2_000_000;
++})();
+ export const MAX_VISION_IMAGES = 20;
+--- a/lib/server/generation/run/deadline.ts
++++ b/lib/server/generation/run/deadline.ts
+@@ -10,7 +10,12 @@
+    * One material's extraction, once a worker runs it (1.1.x declared no
+    * budget; the platform's default applied).
+    */
+-  materialAnalysis: 300_000,
++  materialAnalysis: (() => {
++    const raw = process.env.OPENMAIC_MATERIAL_ANALYSIS_DEADLINE_MS?.trim();
++    if (!raw) return 300_000;
++    const value = Number(raw);
++    return Number.isInteger(value) && value > 0 ? value : 300_000;
++  })(),
+   /** Research (1.1.x declared no budget; the platform's default applied). */
+   research: 300_000,
+   /** The outline, its own stream retries included. */
+--- a/next.config.ts
++++ b/next.config.ts
+@@ -75,7 +75,7 @@
+     ].filter(Boolean),
+   ],
+   experimental: {
+-    proxyClientMaxBodySize: '200mb',
++    proxyClientMaxBodySize: '600mb',
+   },
+   async headers() {
+     const extraAncestors = process.env.ALLOWED_FRAME_ANCESTORS?.trim();
+--- a/lib/pdf/constants.ts
++++ b/lib/pdf/constants.ts
+@@ -31,7 +31,7 @@
+ 
+   mineru: {
+     id: 'mineru',
+-    name: 'MinerU',
++    name: 'Document Parser (VLM OCR)',
+     requiresApiKey: false,
+     icon: '/logos/mineru.png',
+     features: ['text', 'images', 'tables', 'formulas', 'layout-analysis'],
+--- a/lib/document/extractors/manifest.ts
++++ b/lib/document/extractors/manifest.ts
+@@ -121,7 +121,7 @@
+   },
+   mineru: {
+     id: 'mineru',
+-    displayName: 'MinerU',
++    displayName: 'Document Parser (VLM OCR)',
+     version: '1',
+     supportedMimeTypes: MINERU_SELFHOST_MIMES,
+     requiresServiceConfig: true,
+--- a/lib/server/generation/steps/agent-profiles.ts
++++ b/lib/server/generation/steps/agent-profiles.ts
+@@ -74,26 +74,6 @@
+     : `${voice.providerId}::${voice.voiceId}`;
+ }
+ 
+-function findAdvertisedVoice(
+-  token: string,
+-  availableVoices: AdvertisedVoice[] | undefined,
+-): AdvertisedVoice | undefined {
+-  const exactMatch = availableVoices?.find((voice) => advertisedVoiceToken(voice) === token);
+-  if (exactMatch) return exactMatch;
+-
+-  const parts = token.split('::');
+-  if (parts.length !== 2 && parts.length !== 3) return undefined;
+-  const providerId = parts[0];
+-  const voiceId = parts.at(-1);
+-  if (!providerId || !voiceId || (parts.length === 3 && !parts[1])) return undefined;
+-
+-  // The voice is authoritative for its model. The optional model segment is
+-  // accepted for compatibility but never allowed to override the advertised binding.
+-  return availableVoices?.find(
+-    (voice) => voice.providerId === providerId && voice.voiceId === voiceId,
+-  );
+-}
+-
+ /**
+  * Resolve the narrator (teacher) voice from the user's explicit global choice.
+  * Prefer the advertised model binding. A registered clone or a personal
+@@ -145,6 +125,151 @@
+   return cleaned.trim();
+ }
+ 
++function voiceKey(voice: VoiceBinding | undefined): string | undefined {
++  return voice ? `${voice.providerId}::${voice.voiceId}` : undefined;
++}
++
++/** Score how well a voice fits an agent's language, gender, age, and tone. */
++function voiceScore(
++  voice: AdvertisedVoice,
++  agent: GeneratedAgentProfile,
++  courseLanguage: string | undefined,
++  used: Set<string>,
++): number {
++  let score = 0;
++
++  // 1. Course language is the strongest signal.
++  const voiceLanguage = languagePrefix(voice.voiceLanguage);
++  if (courseLanguage) {
++    if (voiceLanguage === courseLanguage) score += 100;
++    else score -= 50;
++  }
++
++  // 2. Gender match.
++  const gender = agent.voiceDesign?.gender;
++  if (gender && voice.gender) {
++    if (voice.gender === gender) score += 60;
++    else score -= 80;
++  }
++
++  // 3. Age and tone from voiceDesign + persona.
++  const text = [
++    agent.voiceDesign?.identity,
++    agent.voiceDesign?.texture,
++    agent.voiceDesign?.delivery,
++    agent.persona,
++    agent.name,
++  ]
++    .filter(Boolean)
++    .join(' ')
++    .toLowerCase();
++  const name = (voice.voiceName || '').toLowerCase();
++
++  const young = /\b(child|kid|young|teen|teenager|student|youth|boy|girl|little|junior)\b/.test(text);
++  const mature =
++    /\b(middle-aged|middle aged|elderly|old|senior|professor|teacher|mentor|expert|veteran)\b/.test(
++      text,
++    );
++  const child = /\b(child|kid|little|boy|girl)\b/.test(text);
++  if (young) {
++    if (/youthful|playful|cheerful|bright|energetic|upbeat/.test(name)) score += 10;
++    if (child && /youthful|playful/.test(name)) score += 10;
++    if (/deep|authoritative|mature|resonant|professional/.test(name)) score -= 12;
++  }
++  if (mature) {
++    if (/deep|authoritative|mature|resonant|professional|confident|warm/.test(name)) score += 14;
++    if (/youthful|playful/.test(name)) score -= 12;
++  }
++
++  const toneRules: Array<[RegExp, RegExp, number]> = [
++    [/\b(warm|kind|friendly|supportive|encouraging|nurturing)\b/, /warm|friendly|gentle/, 10],
++    [/\b(bright|cheerful|happy|lively|energetic|enthusiastic|playful|fun)\b/, /cheerful|bright|energetic|upbeat|playful/, 10],
++    [/\b(calm|steady|measured|thoughtful|patient|soft|smooth|gentle)\b/, /calm|steady|smooth/, 15],
++    [/\b(deep|authoritative|confident|professional|serious|formal|commanding)\b/, /deep|authoritative|confident|professional|mature/, 10],
++    [/\b(expressive|dramatic|theatrical|animated)\b/, /expressive/, 10],
++  ];
++  for (const [textRe, nameRe, weight] of toneRules) {
++    if (textRe.test(text) && nameRe.test(name)) score += weight;
++  }
++
++  // A deep/low voice is a strong request; prefer voices described that way
++  // over generic warm/multilingual voices.
++  const deep = /\b(deep|low-pitched|low pitched|gravelly|resonant|authoritative|commanding|baritone)\b/.test(text);
++  if (deep) {
++    if (/deep|authoritative|mature|resonant/.test(name)) score += 20;
++    if (/youthful|playful|high-pitched|bright/.test(name)) score -= 10;
++  }
++
++  // 4. Role fit.
++  if (agent.role === 'teacher') {
++    if (/professional|confident|warm|clear|authoritative/.test(name)) score += 6;
++  } else if (agent.role === 'student') {
++    if (/youthful|playful|cheerful|bright|energetic|upbeat/.test(name)) score += 4;
++  }
++
++  // 6. Never reuse a voice while an unused one is available.
++  if (used.has(`${voice.providerId}::${voice.voiceId}`)) score -= 1000;
++
++  return score;
++}
++
++/** Pick the best-fitting unused voice for an agent. */
++function pickBestVoice(
++  agent: GeneratedAgentProfile,
++  availableVoices: AdvertisedVoice[] | undefined,
++  used: Set<string>,
++  courseLanguage: string | undefined,
++): VoiceBinding | undefined {
++  if (!availableVoices?.length) return undefined;
++  const ranked = availableVoices
++    .map((voice, index) => ({ voice, index, score: voiceScore(voice, agent, courseLanguage, used) }))
++    .sort((a, b) => b.score - a.score || a.index - b.index);
++  const pick = ranked[0]?.voice;
++  if (!pick) return undefined;
++  return {
++    providerId: pick.providerId,
++    ...(pick.modelId ? { modelId: pick.modelId } : {}),
++    voiceId: pick.voiceId,
++  };
++}
++
++/** Best-effort language prefix from the course language directive. */
++function detectLanguagePrefix(directive: string): string | undefined {
++  const text = directive || '';
++  if (/[\u0700-\u074F]/.test(text)) return 'syr';
++  if (/[\u0590-\u05FF]/.test(text)) return 'he';
++  if (/[\u0600-\u06FF]/.test(text)) return 'ar';
++  if (/[\u0400-\u04FF]/.test(text)) return 'ru';
++  if (/[\u3040-\u30FF]/.test(text)) return 'ja';
++  if (/[\uAC00-\uD7AF]/.test(text)) return 'ko';
++  if (/[\u4E00-\u9FFF]/.test(text)) return 'zh';
++  const lower = text.toLowerCase();
++  // Explicit language names first: an English directive can still say
++  // "deliver the lesson in Syriac/Arabic/Hebrew".
++  if (/\b(syriac|aramaic|suryoyo|syr)\b/.test(lower)) return 'syr';
++  if (/\b(hebrew|ivrit)\b/.test(lower)) return 'he';
++  if (/\b(arabic|arabi)\b/.test(lower)) return 'ar';
++  if (/\b(russian)\b/.test(lower)) return 'ru';
++  if (/\b(japanese)\b/.test(lower)) return 'ja';
++  if (/\b(korean)\b/.test(lower)) return 'ko';
++  if (/\b(chinese|mandarin|cantonese)\b/.test(lower)) return 'zh';
++  if (/\b(english)\b/.test(lower)) return 'en';
++  if (/\b(français|francais|leçon|lecon|entièrement en français)\b/.test(lower)) return 'fr';
++  if (/\b(español|espanol|lección|leccion)\b/.test(lower)) return 'es';
++  if (/\b(deutsch|unterricht|die gesamte lektion)\b/.test(lower)) return 'de';
++  if (/\b(português|portugues|aula|lição)\b/.test(lower)) return 'pt';
++  if (/\b(italiano|lezione)\b/.test(lower)) return 'it';
++  if (/\b(tiếng việt|bài học)\b/.test(lower)) return 'vi';
++  if (/\b(türkçe|ders)\b/.test(lower)) return 'tr';
++  // Last resort: an English-language directive with no explicit language name.
++  if (/\b(deliver the entire lesson|the lesson|entire lesson)\b/.test(lower)) return 'en';
++  return undefined;
++}
++
++function languagePrefix(language: string | undefined): string | undefined {
++  return language?.split('-')[0]?.toLowerCase();
++}
++
+ export async function generateAgentProfiles(
+   input: AgentProfilesInput,
+   ctx: StepContext,
+@@ -169,10 +294,24 @@
+     : null;
+ 
+   // The teacher must speak with the user's explicitly selected global voice
+-  // whenever it is usable; otherwise keep the old behavior (LLM-assigned).
+-  const narratorBinding = narratorVoice
++  // whenever it is usable AND matches the course language; otherwise let the
++  // LLM assign a voice in the course language (an English narrator reading an
++  // Arabic lesson sounds wrong).
++  const courseLanguage = detectLanguagePrefix(languageDirective);
++  const candidateNarrator = narratorVoice
+     ? resolveNarratorVoice(narratorVoice, availableVoices)
+     : undefined;
++  const narratorLanguage = availableVoices?.find(
++    (v) =>
++      candidateNarrator &&
++      v.providerId === candidateNarrator.providerId &&
++      v.voiceId === candidateNarrator.voiceId,
++  )?.voiceLanguage;
++  const narratorMatchesCourse =
++    !courseLanguage ||
++    !languagePrefix(narratorLanguage) ||
++    languagePrefix(narratorLanguage) === courseLanguage;
++  const narratorBinding = narratorMatchesCourse ? candidateNarrator : undefined;
+ 
+   const systemPrompt = `You are an expert instructional designer. Generate agent profiles for a multi-agent classroom simulation. Decide the appropriate number of agents (typically 3-5) based on the course content and complexity. Return ONLY valid JSON, no markdown or explanation.`;
+ 
+@@ -209,17 +348,18 @@
+   - Every OTHER agent must still be assigned a voice from this list: ${voiceListStr}
+   - Prefer a voice whose language matches the course language directive
+   - Pick a voice that suits each agent's personality and role (e.g. lively voice for energetic student)
+-${genderMatchRules}  - Try to use different voices for each non-teacher agent
+-  - Never assign the fixed teacher narrator voice to any other agent`
++${genderMatchRules}  - Every non-teacher agent MUST receive a DIFFERENT voice from every other agent; never reuse a voice
++  - Never assign the fixed teacher narrator voice to any other agent
++  - Match the voice's gender to the agent's voiceDesign.gender and prefer the course language`
+       : `- Each agent should be assigned a voice that matches their persona from this list: ${voiceListStr}
+   - Prefer a voice whose language matches the course language directive
+   - Pick a voice that suits the agent's personality and role (e.g. authoritative voice for teacher, lively voice for energetic student)
+-${genderMatchRules}  - Try to use different voices for each agent`
++${genderMatchRules}  - Every agent MUST receive a DIFFERENT voice; never reuse a voice
++  - Match the voice's gender to the agent's voiceDesign.gender and prefer the course language`
+     : '';
+ 
+-  // The schema example must always be an ADVERTISED token (findAdvertisedVoice
+-  // only resolves advertised voices), never the narrator token — a ghost clone
+-  // not in the advertised list would poison the example for non-teacher agents.
++  // The schema example must always be an ADVERTISED token, never the narrator
++  // token — a ghost clone not in the advertised list would poison the example.
+   const voiceJsonField = voiceListStr
+     ? narratorBinding
+       ? `,\n      "voice": "string (voice id from available list, e.g. '${advertisedVoiceToken(availableVoices![0])}'; omit for the teacher — its voice is fixed)"`
+@@ -328,33 +468,7 @@
+ 
+   // ── Build output with IDs ──
+   const agents = parsed.agents.map((agent, index): GeneratedAgentProfile => {
+-    // The teacher speaks with the user's explicitly selected narrator voice —
+-    // the LLM must never reassign it. Everyone else resolves only an
+-    // advertised voice token so provider/model/voice remain bound together.
+-    let voiceConfig: VoiceBinding | undefined;
+-    if (agent.role === 'teacher' && narratorBinding) {
+-      voiceConfig = narratorBinding;
+-    } else if (agent.voice !== undefined && agent.voice !== null) {
+-      const advertised =
+-        typeof agent.voice === 'string'
+-          ? findAdvertisedVoice(agent.voice, availableVoices)
+-          : undefined;
+-      if (advertised) {
+-        voiceConfig = {
+-          providerId: advertised.providerId,
+-          ...(advertised.modelId ? { modelId: advertised.modelId } : {}),
+-          voiceId: advertised.voiceId,
+-        };
+-      } else {
+-        console.warn(
+-          '[AgentProfiles] Dropped voice token not present in the advertised list:',
+-          agent.voice,
+-        );
+-      }
+-    }
+-
+     const voiceDesign = normalizeVoiceDesign(agent.voiceDesign);
+-
+     return {
+       id: `gen-${nanoid(8)}`,
+       name: agent.name,
+@@ -364,11 +478,59 @@
+       color: agent.color || AGENT_COLOR_PALETTE[index % AGENT_COLOR_PALETTE.length],
+       priority:
+         agent.priority ?? (agent.role === 'teacher' ? 10 : agent.role === 'assistant' ? 7 : 5),
+-      ...(voiceConfig ? { voiceConfig } : {}),
+       ...(voiceDesign ? { voiceDesign } : {}),
+     };
+   });
+ 
++  // Assign every agent a distinct, best-fitting voice at class creation.
++  // The LLM's own voice pick is ignored here: it often duplicates voices and
++  // cannot reliably reason about the full catalogue. The teacher keeps the
++  // user's narrator voice when it matches the course language; otherwise the
++  // same scoring picks the best teacher voice.
++  const claimed = new Set<string>();
++  const teacher = agents.find((a) => a.role === 'teacher');
++  if (teacher && narratorBinding) {
++    const narratorInfo = availableVoices?.find(
++      (v) =>
++        v.providerId === narratorBinding.providerId && v.voiceId === narratorBinding.voiceId,
++    );
++    const teacherGender = teacher.voiceDesign?.gender;
++    const genderMatches =
++      !teacherGender || !narratorInfo?.gender || teacherGender === narratorInfo.gender;
++    // The narrator is the user's preference, but a female narrator reading a
++    // male teacher's lines is worse than choosing the best matching voice.
++    if (genderMatches) {
++      teacher.voiceConfig = narratorBinding;
++      const key = voiceKey(narratorBinding);
++      if (key) claimed.add(key);
++    }
++  }
++  const teacherLanguage = availableVoices?.find((v) => {
++    const key = voiceKey(teacher?.voiceConfig);
++    return key && `${v.providerId}::${v.voiceId}` === key;
++  })?.voiceLanguage;
++  const preferredLanguage = courseLanguage || languagePrefix(teacherLanguage);
++
++  // Teacher first so the narrator binding (or best teacher fit) claims its voice.
++  if (teacher && !teacher.voiceConfig) {
++    const pick = pickBestVoice(teacher, availableVoices, claimed, preferredLanguage);
++    if (pick) {
++      teacher.voiceConfig = pick;
++      const key = voiceKey(pick);
++      if (key) claimed.add(key);
++    }
++  }
++  // Then everyone else, in roster order, each with the best unused voice.
++  for (const agent of agents) {
++    if (agent.voiceConfig) continue;
++    const pick = pickBestVoice(agent, availableVoices, claimed, preferredLanguage);
++    if (pick) {
++      agent.voiceConfig = pick;
++      const key = voiceKey(pick);
++      if (key) claimed.add(key);
++    }
++  }
++
+   log.info(`Successfully generated ${agents.length} agent profiles for "${stageInfo.name}"`);
+   return agents;
+ }
+--- a/lib/prompts/templates/interactive-outlines/system.md
++++ b/lib/prompts/templates/interactive-outlines/system.md
+@@ -35,6 +35,8 @@
+ 
+ 6. **Audience-appropriate language**: For children or beginners, explicitly specify simple vocabulary and supportive scaffolding in the directive.
+ 
++7. **Vowel markings for Arabic, Hebrew, and Syriac**: When the teaching language is Arabic, Hebrew, or Syriac, explicitly require full vowel markings in `languageDirective` — harakat/tashkeel for Arabic, niqqud for Hebrew, and Syriac vowel points — and preserve them in all generated text and narration. This is required for correct TTS pronunciation.
++
+ ### Terminology
+ 
+ - **Programming / product names** (Python, Docker, ComfyUI): keep in English.
+--- a/lib/prompts/templates/task-engine-outlines/system.md
++++ b/lib/prompts/templates/task-engine-outlines/system.md
+@@ -345,6 +345,8 @@
+ 
+ Infer the teaching language from the user's requirement. If the user writes in Chinese, produce Chinese titles, descriptions, key points, and outline fields.
+ 
++When the teaching language is Arabic, Hebrew, or Syriac, require full vowel markings in `languageDirective` — harakat/tashkeel for Arabic, niqqud for Hebrew, and Syriac vowel points — and preserve them in all generated text and narration. This is required for correct TTS pronunciation.
++
+ ## Final Self-Check
+ 
+ Before finalizing, verify that:

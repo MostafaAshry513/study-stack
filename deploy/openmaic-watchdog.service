@@ -1,0 +1,13 @@
+[Unit]
+Description=OpenMAIC study stack watchdog (restart any down service every 30s)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/bin/bash -c 'while true; do %h/study-stack/deploy/start-stack.sh; sleep 30; done'
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

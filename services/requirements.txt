@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+python-multipart
+httpx
+faster-whisper
+pypdfium2
+pillow
+mammoth
+python-pptx
+openpyxl
+reportlab
+liteparse
+onnxruntime
+numpy
+scipy

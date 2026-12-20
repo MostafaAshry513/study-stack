@@ -1,0 +1,788 @@
+[
+  {
+    "id": "en-US-AvaMultilingualNeural",
+    "name": "AvaMultilingual — warm, natural, multilingual (US English, female)",
+    "gender": "female",
+    "language": "en-US"
+  },
+  {
+    "id": "en-US-AndrewMultilingualNeural",
+    "name": "AndrewMultilingual — warm, confident, multilingual (US English, male)",
+    "gender": "male",
+    "language": "en-US"
+  },
+  {
+    "id": "en-US-EmmaMultilingualNeural",
+    "name": "EmmaMultilingual — cheerful, bright, multilingual (US English, female)",
+    "gender": "female",
+    "language": "en-US"
+  },
+  {
+    "id": "en-US-BrianMultilingualNeural",
+    "name": "BrianMultilingual — friendly, upbeat, multilingual (US English, male)",
+    "gender": "male",
+    "language": "en-US"
+  },
+  {
+    "id": "ar-AE-FatimaNeural",
+    "name": "Fatima — natural (Emirati Arabic, female)",
+    "gender": "female",
+    "language": "ar-AE"
+  },
+  {
+    "id": "ar-AE-HamdanNeural",
+    "name": "Hamdan — natural (Emirati Arabic, male)",
+    "gender": "male",
+    "language": "ar-AE"
+  },
+  {
+    "id": "ar-BH-AliNeural",
+    "name": "Ali — natural (Bahraini Arabic, male)",
+    "gender": "male",
+    "language": "ar-BH"
+  },
+  {
+    "id": "ar-BH-LailaNeural",
+    "name": "Laila — natural (Bahraini Arabic, female)",
+    "gender": "female",
+    "language": "ar-BH"
+  },
+  {
+    "id": "ar-DZ-AminaNeural",
+    "name": "Amina — natural (Algerian Arabic, female)",
+    "gender": "female",
+    "language": "ar-DZ"
+  },
+  {
+    "id": "ar-DZ-IsmaelNeural",
+    "name": "Ismael — natural (Algerian Arabic, male)",
+    "gender": "male",
+    "language": "ar-DZ"
+  },
+  {
+    "id": "ar-EG-SalmaNeural",
+    "name": "Salma — natural (Egyptian Arabic, female)",
+    "gender": "female",
+    "language": "ar-EG"
+  },
+  {
+    "id": "ar-EG-ShakirNeural",
+    "name": "Shakir — natural (Egyptian Arabic, male)",
+    "gender": "male",
+    "language": "ar-EG"
+  },
+  {
+    "id": "ar-IQ-BasselNeural",
+    "name": "Bassel — natural (Iraqi Arabic, male)",
+    "gender": "male",
+    "language": "ar-IQ"
+  },
+  {
+    "id": "ar-IQ-RanaNeural",
+    "name": "Rana — natural (Iraqi Arabic, female)",
+    "gender": "female",
+    "language": "ar-IQ"
+  },
+  {
+    "id": "ar-JO-SanaNeural",
+    "name": "Sana — natural (Jordanian Arabic, female)",
+    "gender": "female",
+    "language": "ar-JO"
+  },
+  {
+    "id": "ar-JO-TaimNeural",
+    "name": "Taim — natural (Jordanian Arabic, male)",
+    "gender": "male",
+    "language": "ar-JO"
+  },
+  {
+    "id": "ar-KW-FahedNeural",
+    "name": "Fahed — natural (Kuwaiti Arabic, male)",
+    "gender": "male",
+    "language": "ar-KW"
+  },
+  {
+    "id": "ar-KW-NouraNeural",
+    "name": "Noura — natural (Kuwaiti Arabic, female)",
+    "gender": "female",
+    "language": "ar-KW"
+  },
+  {
+    "id": "ar-LB-LaylaNeural",
+    "name": "Layla — natural (Lebanese Arabic, female)",
+    "gender": "female",
+    "language": "ar-LB"
+  },
+  {
+    "id": "ar-LB-RamiNeural",
+    "name": "Rami — natural (Lebanese Arabic, male)",
+    "gender": "male",
+    "language": "ar-LB"
+  },
+  {
+    "id": "ar-LY-ImanNeural",
+    "name": "Iman — natural (Libyan Arabic, female)",
+    "gender": "female",
+    "language": "ar-LY"
+  },
+  {
+    "id": "ar-LY-OmarNeural",
+    "name": "Omar — natural (Libyan Arabic, male)",
+    "gender": "male",
+    "language": "ar-LY"
+  },
+  {
+    "id": "ar-MA-JamalNeural",
+    "name": "Jamal — natural (Moroccan Arabic, male)",
+    "gender": "male",
+    "language": "ar-MA"
+  },
+  {
+    "id": "ar-MA-MounaNeural",
+    "name": "Mouna — natural (Moroccan Arabic, female)",
+    "gender": "female",
+    "language": "ar-MA"
+  },
+  {
+    "id": "ar-OM-AbdullahNeural",
+    "name": "Abdullah — natural (Omani Arabic, male)",
+    "gender": "male",
+    "language": "ar-OM"
+  },
+  {
+    "id": "ar-OM-AyshaNeural",
+    "name": "Aysha — natural (Omani Arabic, female)",
+    "gender": "female",
+    "language": "ar-OM"
+  },
+  {
+    "id": "ar-QA-AmalNeural",
+    "name": "Amal — natural (Qatari Arabic, female)",
+    "gender": "female",
+    "language": "ar-QA"
+  },
+  {
+    "id": "ar-QA-MoazNeural",
+    "name": "Moaz — natural (Qatari Arabic, male)",
+    "gender": "male",
+    "language": "ar-QA"
+  },
+  {
+    "id": "ar-SA-HamedNeural",
+    "name": "Hamed — natural (Saudi Arabic, male)",
+    "gender": "male",
+    "language": "ar-SA"
+  },
+  {
+    "id": "ar-SA-ZariyahNeural",
+    "name": "Zariyah — natural (Saudi Arabic, female)",
+    "gender": "female",
+    "language": "ar-SA"
+  },
+  {
+    "id": "ar-SY-AmanyNeural",
+    "name": "Amany — natural (Syrian Arabic, female)",
+    "gender": "female",
+    "language": "ar-SY"
+  },
+  {
+    "id": "ar-SY-LaithNeural",
+    "name": "Laith — natural (Syrian Arabic, male)",
+    "gender": "male",
+    "language": "ar-SY"
+  },
+  {
+    "id": "ar-TN-HediNeural",
+    "name": "Hedi — natural (Tunisian Arabic, male)",
+    "gender": "male",
+    "language": "ar-TN"
+  },
+  {
+    "id": "ar-TN-ReemNeural",
+    "name": "Reem — natural (Tunisian Arabic, female)",
+    "gender": "female",
+    "language": "ar-TN"
+  },
+  {
+    "id": "ar-YE-MaryamNeural",
+    "name": "Maryam — natural (Yemeni Arabic, female)",
+    "gender": "female",
+    "language": "ar-YE"
+  },
+  {
+    "id": "ar-YE-SalehNeural",
+    "name": "Saleh — natural (Yemeni Arabic, male)",
+    "gender": "male",
+    "language": "ar-YE"
+  },
+  {
+    "id": "de-DE-ChristophNeural",
+    "name": "Christoph — natural (German, male)",
+    "gender": "male",
+    "language": "de-DE"
+  },
+  {
+    "id": "de-DE-TanjaNeural",
+    "name": "Tanja — natural (German, female)",
+    "gender": "female",
+    "language": "de-DE"
+  },
+  {
+    "id": "en-AU-NatashaNeural",
+    "name": "Natasha — natural (Australian English, female)",
+    "gender": "female",
+    "language": "en-AU"
+  },
+  {
+    "id": "en-AU-WilliamMultilingualNeural",
+    "name": "WilliamMultilingual — natural (Australian English, male)",
+    "gender": "male",
+    "language": "en-AU"
+  },
+  {
+    "id": "en-CA-ClaraNeural",
+    "name": "Clara — natural (Canadian English, female)",
+    "gender": "female",
+    "language": "en-CA"
+  },
+  {
+    "id": "en-CA-LiamNeural",
+    "name": "Liam — natural (Canadian English, male)",
+    "gender": "male",
+    "language": "en-CA"
+  },
+  {
+    "id": "en-GB-HollieNeural",
+    "name": "Hollie — warm, natural (UK English, female)",
+    "gender": "female",
+    "language": "en-GB"
+  },
+  {
+    "id": "en-GB-OliverNeural",
+    "name": "Oliver — calm, clear (UK English, male)",
+    "gender": "male",
+    "language": "en-GB"
+  },
+  {
+    "id": "en-HK-SamNeural",
+    "name": "Sam — natural (Hong Kong English, male)",
+    "gender": "male",
+    "language": "en-HK"
+  },
+  {
+    "id": "en-HK-YanNeural",
+    "name": "Yan — natural (Hong Kong English, female)",
+    "gender": "female",
+    "language": "en-HK"
+  },
+  {
+    "id": "en-IE-ConnorNeural",
+    "name": "Connor — natural (Irish English, male)",
+    "gender": "male",
+    "language": "en-IE"
+  },
+  {
+    "id": "en-IE-EmilyNeural",
+    "name": "Emily — natural (Irish English, female)",
+    "gender": "female",
+    "language": "en-IE"
+  },
+  {
+    "id": "en-IN-NeerjaExpressiveNeural",
+    "name": "NeerjaExpressive — natural (Indian English, female)",
+    "gender": "female",
+    "language": "en-IN"
+  },
+  {
+    "id": "en-IN-NeerjaNeural",
+    "name": "Neerja — natural (Indian English, female)",
+    "gender": "female",
+    "language": "en-IN"
+  },
+  {
+    "id": "en-IN-PrabhatNeural",
+    "name": "Prabhat — natural (Indian English, male)",
+    "gender": "male",
+    "language": "en-IN"
+  },
+  {
+    "id": "en-NZ-MitchellNeural",
+    "name": "Mitchell — natural (New Zealand English, male)",
+    "gender": "male",
+    "language": "en-NZ"
+  },
+  {
+    "id": "en-NZ-MollyNeural",
+    "name": "Molly — natural (New Zealand English, female)",
+    "gender": "female",
+    "language": "en-NZ"
+  },
+  {
+    "id": "en-SG-LunaNeural",
+    "name": "Luna — natural (Singapore English, female)",
+    "gender": "female",
+    "language": "en-SG"
+  },
+  {
+    "id": "en-SG-WayneNeural",
+    "name": "Wayne — natural (Singapore English, male)",
+    "gender": "male",
+    "language": "en-SG"
+  },
+  {
+    "id": "en-US-AnaNeural",
+    "name": "Ana — youthful, playful (US English, female)",
+    "gender": "female",
+    "language": "en-US"
+  },
+  {
+    "id": "en-US-AndrewNeural",
+    "name": "Andrew — warm, confident (US English, male)",
+    "gender": "male",
+    "language": "en-US"
+  },
+  {
+    "id": "en-US-AriaNeural",
+    "name": "Aria — expressive, confident (US English, female)",
+    "gender": "female",
+    "language": "en-US"
+  },
+  {
+    "id": "en-US-AvaNeural",
+    "name": "Ava — warm, natural (US English, female)",
+    "gender": "female",
+    "language": "en-US"
+  },
+  {
+    "id": "en-US-BrianNeural",
+    "name": "Brian — friendly, upbeat (US English, male)",
+    "gender": "male",
+    "language": "en-US"
+  },
+  {
+    "id": "en-US-ChristopherNeural",
+    "name": "Christopher — deep, authoritative (US English, male)",
+    "gender": "male",
+    "language": "en-US"
+  },
+  {
+    "id": "en-US-EmmaNeural",
+    "name": "Emma — cheerful, bright (US English, female)",
+    "gender": "female",
+    "language": "en-US"
+  },
+  {
+    "id": "en-US-EricNeural",
+    "name": "Eric — calm, steady (US English, male)",
+    "gender": "male",
+    "language": "en-US"
+  },
+  {
+    "id": "en-US-GuyNeural",
+    "name": "Guy — energetic, casual (US English, male)",
+    "gender": "male",
+    "language": "en-US"
+  },
+  {
+    "id": "en-US-JennyNeural",
+    "name": "Jenny — friendly, clear (US English, female)",
+    "gender": "female",
+    "language": "en-US"
+  },
+  {
+    "id": "en-US-MichelleNeural",
+    "name": "Michelle — calm, smooth (US English, female)",
+    "gender": "female",
+    "language": "en-US"
+  },
+  {
+    "id": "en-US-RogerNeural",
+    "name": "Roger — mature, resonant (US English, male)",
+    "gender": "male",
+    "language": "en-US"
+  },
+  {
+    "id": "en-US-SteffanNeural",
+    "name": "Steffan — clear, professional (US English, male)",
+    "gender": "male",
+    "language": "en-US"
+  },
+  {
+    "id": "en-ZA-LeahNeural",
+    "name": "Leah — natural (South African English, female)",
+    "gender": "female",
+    "language": "en-ZA"
+  },
+  {
+    "id": "en-ZA-LukeNeural",
+    "name": "Luke — natural (South African English, male)",
+    "gender": "male",
+    "language": "en-ZA"
+  },
+  {
+    "id": "es-ES-AlvaroNeural",
+    "name": "Alvaro — natural (Spanish, male)",
+    "gender": "male",
+    "language": "es-ES"
+  },
+  {
+    "id": "es-ES-ElviraNeural",
+    "name": "Elvira — natural (Spanish, female)",
+    "gender": "female",
+    "language": "es-ES"
+  },
+  {
+    "id": "es-ES-XimenaNeural",
+    "name": "Ximena — natural (Spanish, female)",
+    "gender": "female",
+    "language": "es-ES"
+  },
+  {
+    "id": "es-MX-DaliaNeural",
+    "name": "Dalia — natural (Mexican Spanish, female)",
+    "gender": "female",
+    "language": "es-MX"
+  },
+  {
+    "id": "es-MX-JorgeNeural",
+    "name": "Jorge — natural (Mexican Spanish, male)",
+    "gender": "male",
+    "language": "es-MX"
+  },
+  {
+    "id": "fa-IR-DilaraNeural",
+    "name": "Dilara — natural (Persian, female)",
+    "gender": "female",
+    "language": "fa-IR"
+  },
+  {
+    "id": "fa-IR-FaridNeural",
+    "name": "Farid — natural (Persian, male)",
+    "gender": "male",
+    "language": "fa-IR"
+  },
+  {
+    "id": "fr-FR-YvesNeural",
+    "name": "Yves — natural (French, male)",
+    "gender": "male",
+    "language": "fr-FR"
+  },
+  {
+    "id": "fr-FR-YvetteNeural",
+    "name": "Yvette — natural (French, female)",
+    "gender": "female",
+    "language": "fr-FR"
+  },
+  {
+    "id": "he-IL-AvriNeural",
+    "name": "Avri — natural (Hebrew, male)",
+    "gender": "male",
+    "language": "he-IL"
+  },
+  {
+    "id": "he-IL-HilaNeural",
+    "name": "Hila — natural (Hebrew, female)",
+    "gender": "female",
+    "language": "he-IL"
+  },
+  {
+    "id": "hi-IN-MadhurNeural",
+    "name": "Madhur — natural (Hindi, male)",
+    "gender": "male",
+    "language": "hi-IN"
+  },
+  {
+    "id": "hi-IN-SwaraNeural",
+    "name": "Swara — natural (Hindi, female)",
+    "gender": "female",
+    "language": "hi-IN"
+  },
+  {
+    "id": "id-ID-ArdiNeural",
+    "name": "Ardi — natural (Indonesian, male)",
+    "gender": "male",
+    "language": "id-ID"
+  },
+  {
+    "id": "id-ID-GadisNeural",
+    "name": "Gadis — natural (Indonesian, female)",
+    "gender": "female",
+    "language": "id-ID"
+  },
+  {
+    "id": "it-IT-DiegoNeural",
+    "name": "Diego — natural (Italian, male)",
+    "gender": "male",
+    "language": "it-IT"
+  },
+  {
+    "id": "it-IT-IsabellaNeural",
+    "name": "Isabella — natural (Italian, female)",
+    "gender": "female",
+    "language": "it-IT"
+  },
+  {
+    "id": "ja-JP-KeitaNeural",
+    "name": "Keita — natural (Japanese, male)",
+    "gender": "male",
+    "language": "ja-JP"
+  },
+  {
+    "id": "ja-JP-NanamiNeural",
+    "name": "Nanami — natural (Japanese, female)",
+    "gender": "female",
+    "language": "ja-JP"
+  },
+  {
+    "id": "ko-KR-HyunsuMultilingualNeural",
+    "name": "HyunsuMultilingual — natural (Korean, male)",
+    "gender": "male",
+    "language": "ko-KR"
+  },
+  {
+    "id": "ko-KR-InJoonNeural",
+    "name": "InJoon — natural (Korean, male)",
+    "gender": "male",
+    "language": "ko-KR"
+  },
+  {
+    "id": "ko-KR-SunHiNeural",
+    "name": "SunHi — natural (Korean, female)",
+    "gender": "female",
+    "language": "ko-KR"
+  },
+  {
+    "id": "nl-NL-ColetteNeural",
+    "name": "Colette — natural (Dutch, female)",
+    "gender": "female",
+    "language": "nl-NL"
+  },
+  {
+    "id": "nl-NL-FennaNeural",
+    "name": "Fenna — natural (Dutch, female)",
+    "gender": "female",
+    "language": "nl-NL"
+  },
+  {
+    "id": "nl-NL-MaartenNeural",
+    "name": "Maarten — natural (Dutch, male)",
+    "gender": "male",
+    "language": "nl-NL"
+  },
+  {
+    "id": "pl-PL-MarekNeural",
+    "name": "Marek — natural (Polish, male)",
+    "gender": "male",
+    "language": "pl-PL"
+  },
+  {
+    "id": "pl-PL-ZofiaNeural",
+    "name": "Zofia — natural (Polish, female)",
+    "gender": "female",
+    "language": "pl-PL"
+  },
+  {
+    "id": "pt-BR-AntonioNeural",
+    "name": "Antonio — natural (Brazilian Portuguese, male)",
+    "gender": "male",
+    "language": "pt-BR"
+  },
+  {
+    "id": "pt-BR-FranciscaNeural",
+    "name": "Francisca — natural (Brazilian Portuguese, female)",
+    "gender": "female",
+    "language": "pt-BR"
+  },
+  {
+    "id": "ru-RU-DmitryNeural",
+    "name": "Dmitry — natural (Russian, male)",
+    "gender": "male",
+    "language": "ru-RU"
+  },
+  {
+    "id": "ru-RU-SvetlanaNeural",
+    "name": "Svetlana — natural (Russian, female)",
+    "gender": "female",
+    "language": "ru-RU"
+  },
+  {
+    "id": "th-TH-NiwatNeural",
+    "name": "Niwat — natural (Thai, male)",
+    "gender": "male",
+    "language": "th-TH"
+  },
+  {
+    "id": "th-TH-PremwadeeNeural",
+    "name": "Premwadee — natural (Thai, female)",
+    "gender": "female",
+    "language": "th-TH"
+  },
+  {
+    "id": "tr-TR-AhmetNeural",
+    "name": "Ahmet — natural (Turkish, male)",
+    "gender": "male",
+    "language": "tr-TR"
+  },
+  {
+    "id": "tr-TR-EmelNeural",
+    "name": "Emel — natural (Turkish, female)",
+    "gender": "female",
+    "language": "tr-TR"
+  },
+  {
+    "id": "uk-UA-OstapNeural",
+    "name": "Ostap — natural (Ukrainian, male)",
+    "gender": "male",
+    "language": "uk-UA"
+  },
+  {
+    "id": "uk-UA-PolinaNeural",
+    "name": "Polina — natural (Ukrainian, female)",
+    "gender": "female",
+    "language": "uk-UA"
+  },
+  {
+    "id": "ur-IN-GulNeural",
+    "name": "Gul — natural (Urdu, female)",
+    "gender": "female",
+    "language": "ur-IN"
+  },
+  {
+    "id": "ur-IN-SalmanNeural",
+    "name": "Salman — natural (Urdu, male)",
+    "gender": "male",
+    "language": "ur-IN"
+  },
+  {
+    "id": "vi-VN-HoaiMyNeural",
+    "name": "HoaiMy — natural (Vietnamese, female)",
+    "gender": "female",
+    "language": "vi-VN"
+  },
+  {
+    "id": "vi-VN-NamMinhNeural",
+    "name": "NamMinh — natural (Vietnamese, male)",
+    "gender": "male",
+    "language": "vi-VN"
+  },
+  {
+    "id": "zh-CN-XiaoxiaoNeural",
+    "name": "Xiaoxiao — natural (Mandarin Chinese, female)",
+    "gender": "female",
+    "language": "zh-CN"
+  },
+  {
+    "id": "zh-CN-XiaoyiNeural",
+    "name": "Xiaoyi — natural (Mandarin Chinese, female)",
+    "gender": "female",
+    "language": "zh-CN"
+  },
+  {
+    "id": "zh-CN-YunjianNeural",
+    "name": "Yunjian — natural (Mandarin Chinese, male)",
+    "gender": "male",
+    "language": "zh-CN"
+  },
+  {
+    "id": "zh-CN-YunxiNeural",
+    "name": "Yunxi — natural (Mandarin Chinese, male)",
+    "gender": "male",
+    "language": "zh-CN"
+  },
+  {
+    "id": "zh-CN-YunxiaNeural",
+    "name": "Yunxia — natural (Mandarin Chinese, male)",
+    "gender": "male",
+    "language": "zh-CN"
+  },
+  {
+    "id": "zh-CN-YunyangNeural",
+    "name": "Yunyang — natural (Mandarin Chinese, male)",
+    "gender": "male",
+    "language": "zh-CN"
+  },
+  {
+    "id": "zh-HK-HiuGaaiNeural",
+    "name": "HiuGaai — natural (Cantonese, female)",
+    "gender": "female",
+    "language": "zh-HK"
+  },
+  {
+    "id": "zh-HK-HiuMaanNeural",
+    "name": "HiuMaan — natural (Cantonese, female)",
+    "gender": "female",
+    "language": "zh-HK"
+  },
+  {
+    "id": "zh-HK-WanLungNeural",
+    "name": "WanLung — natural (Cantonese, male)",
+    "gender": "male",
+    "language": "zh-HK"
+  },
+  {
+    "id": "zh-TW-HsiaoChenNeural",
+    "name": "HsiaoChen — natural (Taiwanese Mandarin, female)",
+    "gender": "female",
+    "language": "zh-TW"
+  },
+  {
+    "id": "zh-TW-HsiaoYuNeural",
+    "name": "HsiaoYu — natural (Taiwanese Mandarin, female)",
+    "gender": "female",
+    "language": "zh-TW"
+  },
+  {
+    "id": "zh-TW-YunJheNeural",
+    "name": "YunJhe — natural (Taiwanese Mandarin, male)",
+    "gender": "male",
+    "language": "zh-TW"
+  },
+  {
+    "id": "syr-x-FemaleNeural",
+    "name": "Syriac — transliterated, warm (Syriac, female)",
+    "gender": "female",
+    "language": "syr"
+  },
+  {
+    "id": "syr-x-MaleNeural",
+    "name": "Syriac — transliterated, calm (Syriac, male)",
+    "gender": "male",
+    "language": "syr"
+  },
+  {
+    "id": "syr-x-Female2Neural",
+    "name": "Syriac — transliterated, bright (Syriac, female)",
+    "gender": "female",
+    "language": "syr"
+  },
+  {
+    "id": "syr-x-Male2Neural",
+    "name": "Syriac — transliterated, deep (Syriac, male)",
+    "gender": "male",
+    "language": "syr"
+  },
+  {
+    "id": "syr-x-Female3Neural",
+    "name": "Syriac — transliterated, gentle (Syriac, female)",
+    "gender": "female",
+    "language": "syr"
+  },
+  {
+    "id": "syr-x-Male3Neural",
+    "name": "Syriac — transliterated, authoritative (Syriac, male)",
+    "gender": "male",
+    "language": "syr"
+  },
+  {
+    "id": "syr-x-Female4Neural",
+    "name": "Syriac — transliterated, calm (Syriac, female)",
+    "gender": "female",
+    "language": "syr"
+  },
+  {
+    "id": "syr-x-Male4Neural",
+    "name": "Syriac — transliterated, steady (Syriac, male)",
+    "gender": "male",
+    "language": "syr"
+  }
+]

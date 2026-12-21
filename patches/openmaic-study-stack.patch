@@ -177,7 +177,7 @@
  /**
   * Resolve the narrator (teacher) voice from the user's explicit global choice.
   * Prefer the advertised model binding. A registered clone or a personal
-@@ -145,6 +125,151 @@
+@@ -145,6 +125,173 @@
    return cleaned.trim();
  }
  
@@ -191,14 +191,19 @@
 +  agent: GeneratedAgentProfile,
 +  courseLanguage: string | undefined,
 +  used: Set<string>,
++  courseLocale?: string,
 +): number {
 +  let score = 0;
 +
-+  // 1. Course language is the strongest signal.
++  // 1. Course language is the strongest signal. A full-locale match
++  // (ar-EG vs ar-SA) beats a prefix-only match so Egyptian courses sound
++  // Egyptian, not Gulf.
 +  const voiceLanguage = languagePrefix(voice.voiceLanguage);
 +  if (courseLanguage) {
 +    if (voiceLanguage === courseLanguage) score += 100;
 +    else score -= 50;
++    if (courseLocale && voice.voiceLanguage === courseLocale) score += 40;
++    else if (courseLocale && voiceLanguage === languagePrefix(courseLocale)) score += 0;
 +  }
 +
 +  // 2. Gender match.
@@ -275,10 +280,11 @@
 +  availableVoices: AdvertisedVoice[] | undefined,
 +  used: Set<string>,
 +  courseLanguage: string | undefined,
++  courseLocale?: string,
 +): VoiceBinding | undefined {
 +  if (!availableVoices?.length) return undefined;
 +  const ranked = availableVoices
-+    .map((voice, index) => ({ voice, index, score: voiceScore(voice, agent, courseLanguage, used) }))
++    .map((voice, index) => ({ voice, index, score: voiceScore(voice, agent, courseLanguage, used, courseLocale) }))
 +    .sort((a, b) => b.score - a.score || a.index - b.index);
 +  const pick = ranked[0]?.voice;
 +  if (!pick) return undefined;
@@ -326,10 +332,26 @@
 +  return language?.split('-')[0]?.toLowerCase();
 +}
 +
++/**
++ * Detect a preferred Arabic dialect locale from the requirement/directive.
++ * Egyptian colloquial ("Egyptian Arabic", "مصري", "عامية", "Masri") maps to
++ * ar-EG; everything else stays generic Arabic.
++ */
++function detectArabicLocale(text: string): string | undefined {
++  const lower = (text || '').toLowerCase();
++  if (
++    /\b(egyptian arabic|egyptian dialect|masri|mesri)\b/.test(lower) ||
++    /[\u0600-\u06FF]/.test(text) && /(مصري|العامية|عامية|بالبلدي)/.test(text)
++  ) {
++    return 'ar-EG';
++  }
++  return undefined;
++}
++
  export async function generateAgentProfiles(
    input: AgentProfilesInput,
    ctx: StepContext,
-@@ -169,10 +294,24 @@
+@@ -169,10 +316,25 @@
      : null;
  
    // The teacher must speak with the user's explicitly selected global voice
@@ -339,6 +361,7 @@
 +  // LLM assign a voice in the course language (an English narrator reading an
 +  // Arabic lesson sounds wrong).
 +  const courseLanguage = detectLanguagePrefix(languageDirective);
++  const courseLocale = courseLanguage === 'ar' ? detectArabicLocale(languageDirective) : undefined;
 +  const candidateNarrator = narratorVoice
      ? resolveNarratorVoice(narratorVoice, availableVoices)
      : undefined;
@@ -356,7 +379,7 @@
  
    const systemPrompt = `You are an expert instructional designer. Generate agent profiles for a multi-agent classroom simulation. Decide the appropriate number of agents (typically 3-5) based on the course content and complexity. Return ONLY valid JSON, no markdown or explanation.`;
  
-@@ -209,17 +348,18 @@
+@@ -209,17 +371,18 @@
    - Every OTHER agent must still be assigned a voice from this list: ${voiceListStr}
    - Prefer a voice whose language matches the course language directive
    - Pick a voice that suits each agent's personality and role (e.g. lively voice for energetic student)
@@ -381,7 +404,7 @@
    const voiceJsonField = voiceListStr
      ? narratorBinding
        ? `,\n      "voice": "string (voice id from available list, e.g. '${advertisedVoiceToken(availableVoices![0])}'; omit for the teacher — its voice is fixed)"`
-@@ -328,33 +468,7 @@
+@@ -328,33 +491,7 @@
  
    // ── Build output with IDs ──
    const agents = parsed.agents.map((agent, index): GeneratedAgentProfile => {
@@ -415,7 +438,7 @@
      return {
        id: `gen-${nanoid(8)}`,
        name: agent.name,
-@@ -364,11 +478,59 @@
+@@ -364,11 +501,59 @@
        color: agent.color || AGENT_COLOR_PALETTE[index % AGENT_COLOR_PALETTE.length],
        priority:
          agent.priority ?? (agent.role === 'teacher' ? 10 : agent.role === 'assistant' ? 7 : 5),
@@ -465,7 +488,7 @@
 +  // Then everyone else, in roster order, each with the best unused voice.
 +  for (const agent of agents) {
 +    if (agent.voiceConfig) continue;
-+    const pick = pickBestVoice(agent, availableVoices, claimed, preferredLanguage);
++    const pick = pickBestVoice(agent, availableVoices, claimed, preferredLanguage, courseLocale);
 +    if (pick) {
 +      agent.voiceConfig = pick;
 +      const key = voiceKey(pick);
@@ -478,22 +501,26 @@
  }
 --- a/lib/prompts/templates/interactive-outlines/system.md
 +++ b/lib/prompts/templates/interactive-outlines/system.md
-@@ -35,6 +35,8 @@
+@@ -35,6 +35,10 @@
  
  6. **Audience-appropriate language**: For children or beginners, explicitly specify simple vocabulary and supportive scaffolding in the directive.
  
 +7. **Vowel markings for Arabic, Hebrew, and Syriac**: When the teaching language is Arabic, Hebrew, or Syriac, explicitly require full vowel markings in `languageDirective` — harakat/tashkeel for Arabic, niqqud for Hebrew, and Syriac vowel points — and preserve them in all generated text and narration. This is required for correct TTS pronunciation.
++
++8. **Egyptian Arabic dialect**: When the user asks for Egyptian Arabic ("Egyptian", "مصري", "عامية", "بالبلدي", "Masri"), the `languageDirective` must require **Egyptian colloquial Arabic (العامية المصرية)** for all narration, dialogue, and explanations — not Modern Standard Arabic. Keep scientific terms in MSA on first mention with the colloquial explanation around them. Example directive: "قدّم الدرس بالكامل بالعامية المصرية (مصري) زي ما بيتكلم الناس في مصر. المصطلحات العلمية تُذكر بالفصحى أول مرة مع شرح بالعامية حواليها."
 +
  ### Terminology
  
  - **Programming / product names** (Python, Docker, ComfyUI): keep in English.
 --- a/lib/prompts/templates/task-engine-outlines/system.md
 +++ b/lib/prompts/templates/task-engine-outlines/system.md
-@@ -345,6 +345,8 @@
+@@ -345,6 +345,10 @@
  
  Infer the teaching language from the user's requirement. If the user writes in Chinese, produce Chinese titles, descriptions, key points, and outline fields.
  
 +When the teaching language is Arabic, Hebrew, or Syriac, require full vowel markings in `languageDirective` — harakat/tashkeel for Arabic, niqqud for Hebrew, and Syriac vowel points — and preserve them in all generated text and narration. This is required for correct TTS pronunciation.
++
++When the user asks for Egyptian Arabic ("Egyptian", "مصري", "عامية", "بالبلدي"), the `languageDirective` must require Egyptian colloquial Arabic (العامية المصرية) for narration and dialogue, not Modern Standard Arabic.
 +
  ## Final Self-Check
  

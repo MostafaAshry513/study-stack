@@ -21,6 +21,7 @@
 ## Multilingual / script engineering
 
 - Arabic harakat and dialect-aware voice selection.
+- Egyptian colloquial Arabic (العامية المصرية) generation prompts and ar-EG locale-aware voice casting.
 - Hebrew niqqud.
 - Syriac vowel points and transliteration to Arabic.
 - Script detection and routing.

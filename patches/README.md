@@ -23,6 +23,7 @@ Changed files:
 - `lib/document/extractors/manifest.ts` — parser display name.
 - `lib/server/generation/steps/agent-profiles.ts` — best-fit voice assignment, teacher language/gender matching, language detection.
 - `lib/prompts/templates/interactive-outlines/system.md` — vowel-marking rule.
-- `lib/prompts/templates/task-engine-outlines/system.md` — vowel-marking rule.
+- `lib/prompts/templates/task-engine-outlines/system.md` — vowel-marking rule and Egyptian Arabic dialect rule.
+- `lib/server/generation/steps/agent-profiles.ts` also adds `detectArabicLocale` (Egyptian "مصري/عامية" → `ar-EG`) and a locale-level voice bonus so Egyptian classrooms cast Egyptian voices (Salma/Shakir) instead of Gulf/Saudi ones.
 
 The deployment-specific files (`.env.local`, `openmaic.yml`, shims, systemd units) live outside the patch.

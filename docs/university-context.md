@@ -33,6 +33,7 @@ I wanted a local-first system that could turn my own study materials into struct
 - A Syriac TTS pipeline that transliterates Syriac script to Arabic and synthesizes with Arabic neural voices.
 - 131 neural voices across 50 languages, with automatic best-fit voice casting for teachers and students.
 - Prompt rules requiring Arabic harakat, Hebrew niqqud, and Syriac vowel points in generated lessons.
+- Egyptian colloquial Arabic (العامية المصرية) support: dialect detection, ar-EG voice casting, and prompts that write narration in spoken Egyptian instead of formal فصحى.
 - A public, access-code-protected endpoint with a self-healing systemd watchdog, backups, and log rotation.
 
 ## Why it matters for my studies

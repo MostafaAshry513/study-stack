@@ -117,6 +117,16 @@ Syriac classroom example:
 | Student | `syr-x-Female2Neural` |
 | Student | `syr-x-Female3Neural` |
 
+### Egyptian Arabic classroom
+
+Requirement: `"a 2-scene mini lesson about the water cycle in Egyptian Arabic, عامية مصرية"`.
+
+- Directive: *"Teach the entire lesson in Egyptian Arabic colloquial (عامية مصرية)... Avoid formal Modern Standard Arabic."*
+- Assistant: `ar-EG-SalmaNeural`, Student: `ar-EG-ShakirNeural`.
+- Egyptian-voice TTS confirmed by Whisper ASR round-trip: *"المية بتتبخر من البحر وبتطلع في السماء وبعدين بتنزل تاني مطر"*.
+
+**Narrator pinning:** the app persists the last voice you pick as the global narrator and pins it onto the teacher when language and gender match. If your teacher lands on a non-Egyptian voice, switch the global narrator voice once (Settings → voices) to an `ar-EG` voice.
+
 ## Capabilities
 
 ```json

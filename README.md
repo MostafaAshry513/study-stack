@@ -36,7 +36,7 @@ I wanted a local stack that could:
 
 - **Document parsing** — PDF, images, DOCX, PPTX, XLSX, HTML, CSV/TSV, TXT/MD, and legacy `.doc/.ppt/.xls` via LibreOffice.
 - **OCR** — OCRia-nano (LiteParse) as the primary engine, VLM OCR fallback, and a dedicated Syriac OCR path with two HTR models.
-- **Text-to-speech** — 131 neural voices across 50 languages, including 8 Syriac transliterated voices and Arabic/Hebrew/Syriac vowel-marking support.
+- **Text-to-speech** — 131 neural voices across 50 languages, including 8 Syriac transliterated voices, Arabic/Hebrew/Syriac vowel-marking support, and **Egyptian colloquial Arabic (العامية المصرية)** dialect casting.
 - **Speech recognition** — local Whisper (`faster-whisper`, small, CPU int8).
 - **Image generation** — Pollinations/Flux through an OpenAI-compatible shim.
 - **Automatic voice casting** — each generated teacher/assistant/student gets a distinct voice chosen by language, gender, age, tone, and role.

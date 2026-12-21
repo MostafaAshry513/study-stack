@@ -20,6 +20,7 @@
 - Hebrew female/male voices.
 - 8 Syriac transliterated voices mapped to Syrian, Egyptian, Saudi, and Lebanese Arabic voices.
 - Arabic harakat, Hebrew niqqud, and Syriac vowel points preserved/honored.
+- **Egyptian Arabic dialect support**: asking for Egyptian Arabic ("مصري", "عامية", "Egyptian") detects locale `ar-EG`, prefers Egyptian voices (Salma/Shakir) over Gulf/Saudi ones, and makes the outline prompt require Egyptian colloquial Arabic (العامية المصرية) for narration instead of Modern Standard Arabic.
 - Subtle per-voice pitch/rate prosody for less mechanical delivery.
 - Speed mapping from OpenAI `speed` (0.5–2.0) to Edge rate percentage.
 - 3 retries per synthesis plus same-language/same-gender fallback voice.

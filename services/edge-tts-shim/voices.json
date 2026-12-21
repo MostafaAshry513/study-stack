@@ -1,5 +1,17 @@
 [
   {
+    "id": "ar-x-HumanANeural",
+    "name": "العربية — صوت بشري أصلي (Human clone A, Arabic)",
+    "gender": "neutral",
+    "language": "ar"
+  },
+  {
+    "id": "ar-x-HumanBNeural",
+    "name": "العربية — صوت بشري أصلي (Human clone B, Arabic)",
+    "gender": "neutral",
+    "language": "ar"
+  },
+  {
     "id": "en-US-AvaMultilingualNeural",
     "name": "AvaMultilingual — warm, natural, multilingual (US English, female)",
     "gender": "female",
@@ -784,5 +796,17 @@
     "name": "Syriac — transliterated, steady (Syriac, male)",
     "gender": "male",
     "language": "syr"
+  },
+  {
+    "id": "egy-x-FemaleNeural",
+    "name": "مصري — Egyptian dialect, authentic (NAMAA, female)",
+    "gender": "female",
+    "language": "ar-EG"
+  },
+  {
+    "id": "egy-x-MaleNeural",
+    "name": "مصري — Egyptian dialect, authentic (NAMAA, male)",
+    "gender": "male",
+    "language": "ar-EG"
   }
 ]

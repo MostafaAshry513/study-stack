@@ -26,14 +26,26 @@
 - 3 retries per synthesis plus same-language/same-gender fallback voice.
 - Concurrency cap to reduce Edge websocket drops.
 
-## Egyptian dialect TTS
+## Arabic TTS with human voice cloning
 
-- **NAMAA-Egyptian-TTS** (MIT, Chatterbox multilingual fine-tune) — authentic
-  Egyptian colloquial prosody, not Modern Standard Arabic.
-- Two voices (`egy-x-FemaleNeural`, `egy-x-MaleNeural`) cloned from Edge
-  Egyptian reference clips.
+- **NAMAA-Egyptian-TTS** (MIT, Chatterbox multilingual fine-tune) for Arabic.
+- Voices cloned from **real human recordings** (`ar-x-HumanANeural`,
+  `ar-x-HumanBNeural`) — cloning from a synthetic reference reproduces that
+  synthetic timbre, which is why it now sounds human.
+- Deterministic: seeded per `(text, voice)`, so the same line renders
+  byte-identically every run.
 - OpenAI-compatible surface on port 8805; Edge ar-EG fallback on failure.
-- CPU-only: ~24 s warm per clip, model stays warm in memory.
+
+## Hebrew vowel restoration
+
+- **Dicta** (`dictabert-large-char-menaked`, ONNX) restores niqqud before
+  synthesis, so the Hebrew voice reads real vowels instead of inferring them.
+- Patched decoder for the joint-head ONNX export plus matres-lectionis cleanup.
+
+## Syriac
+
+- Syriac script is transliterated to Arabic and synthesized with the
+  human-clone Arabic engine (no Syriac TTS model exists).
 
 ## Speech recognition
 

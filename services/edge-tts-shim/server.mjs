@@ -11,6 +11,28 @@ const VOICE_BY_ID = new Map(VOICES.map((v) => [v.id, v]));
 
 // Syriac has no native neural voice in Edge. These pseudo-voices transliterate
 // Syriac script to Arabic and synthesize with closely related Arabic voices.
+// Authentic Egyptian dialect voices, served by the local NAMAA-Egyptian-TTS
+// service (Chatterbox fine-tune) on port 8805. Falls back to Edge ar-EG.
+const EGYPTIAN_SERVICE = process.env.EGYPTIAN_TTS_URL || 'http://127.0.0.1:8805';
+const EGYPTIAN_VOICES = new Set([
+  'egy-x-FemaleNeural',
+  'egy-x-MaleNeural',
+  'ar-x-HumanANeural',
+  'ar-x-HumanBNeural',
+]);
+// Syriac pseudo-voices transliterate to Arabic, then synthesize with the
+// human-clone Arabic engine (falls back to Edge ar-EG).
+const SYRIAC_TO_ARABIC_VOICE = {
+  'syr-x-FemaleNeural': 'ar-x-HumanANeural',
+  'syr-x-MaleNeural': 'ar-x-HumanBNeural',
+  'syr-x-Female2Neural': 'ar-x-HumanANeural',
+  'syr-x-Male2Neural': 'ar-x-HumanBNeural',
+  'syr-x-Female3Neural': 'ar-x-HumanANeural',
+  'syr-x-Male3Neural': 'ar-x-HumanBNeural',
+  'syr-x-Female4Neural': 'ar-x-HumanANeural',
+  'syr-x-Male4Neural': 'ar-x-HumanBNeural',
+};
+
 const SYRIAC_ENGINE_VOICES = {
   'syr-x-FemaleNeural': 'ar-SY-AmanyNeural',
   'syr-x-MaleNeural': 'ar-SY-LaithNeural',
@@ -150,13 +172,68 @@ async function synthesizeOnce(text, voice, prosody) {
   }
 }
 
+async function synthesizeEgyptian(text, voice, speed, language = 'ar') {
+  // NAMAA Egyptian dialect model — the most authentic-sounding Egyptian TTS
+  // available here. Falls back to Edge ar-EG voices on any failure.
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 300000);
+    try {
+      const r = await fetch(`${EGYPTIAN_SERVICE}/v1/audio/speech`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ input: text, voice, speed, language }),
+        signal: ctrl.signal,
+      });
+      if (r.ok) {
+        const buf = Buffer.from(await r.arrayBuffer());
+        if (buf.length > 0) return buf;
+      }
+      console.error(`egyptian-tts failed: HTTP ${r.status}`);
+    } finally {
+      clearTimeout(timer);
+    }
+  } catch (e) {
+    console.error('egyptian-tts unreachable:', e?.message || e);
+  }
+  const edgeVoice = /Male/.test(voice) ? 'ar-EG-ShakirNeural' : 'ar-EG-SalmaNeural';
+  return synthesize(text, edgeVoice, speed);
+}
+
 async function synthesize(text, voice, speed) {
+  let inputText = text;
+  // Hebrew: restore niqqud with Dicta before synthesis so the voice reads the
+  // correct vowels instead of guessing them. Fail-open if Dicta is unavailable.
+  if (voice.startsWith('he-IL-') && !/[\u05B0-\u05BD\u05C1\u05C2\u05C7]/.test(text)) {
+    try {
+      const r = await fetch(`${EGYPTIAN_SERVICE}/v1/hebrew/diacritize`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text }),
+        signal: AbortSignal.timeout(120000),
+      });
+      if (r.ok) {
+        const j = await r.json();
+        if (j?.text) text = j.text;
+      }
+    } catch (e) {
+      console.error('hebrew diacritize failed (continuing):', e?.message || e);
+    }
+  }
+  if (SYRIAC_TO_ARABIC_VOICE[voice]) {
+    const transliterated = transliterateSyriac(text);
+    return synthesizeEgyptian(transliterated, SYRIAC_TO_ARABIC_VOICE[voice], speed, 'ar');
+  }
+  if (EGYPTIAN_VOICES.has(voice)) {
+    return synthesizeEgyptian(text, voice, speed);
+  }
   let actualVoice = voice;
   let actualText = text;
   if (SYRIAC_ENGINE_VOICES[voice]) {
     actualText = transliterateSyriac(text);
     actualVoice = SYRIAC_ENGINE_VOICES[voice];
   }
+
   if (!VOICE_BY_ID.has(actualVoice)) {
     console.error(`unknown voice "${actualVoice}", falling back to en-US-AvaMultilingualNeural`);
     actualVoice = 'en-US-AvaMultilingualNeural';

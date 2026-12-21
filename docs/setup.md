@@ -51,6 +51,18 @@ cd ../..
 python3 -m pip install -r services/requirements.txt
 ```
 
+## 4b. Egyptian TTS model
+
+```bash
+mkdir -p models/namaa-egyptian
+# download the NAMAA-Egyptian-TTS files (t3_mtl23ls_v2.safetensors,
+# s3gen.safetensors, ve.pt, conds.pt, mtl_tokenizer.json, tokenizer.json)
+# from https://huggingface.co/NAMAA-Space/NAMAA-Egyptian-TTS
+export NAMAA_MODEL_DIR="$PWD/models/namaa-egyptian"
+```
+
+The service loads the model lazily on its first request (~67 s cold start).
+
 ## 5. Pull OCR models
 
 ```bash

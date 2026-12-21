@@ -24,6 +24,7 @@ flowchart TB
   subgraph Shims["Local shims"]
     IMG[Image shim :8790]
     TTS[Edge TTS shim :8801]
+    EG[Egyptian TTS shim :8805]
     ASR[Whisper ASR :8803]
     OCR[VLM OCR parser :8886]
   end
@@ -61,6 +62,7 @@ flowchart TB
 | 8801 | Edge TTS shim | `127.0.0.1` |
 | 8803 | Whisper ASR shim | `127.0.0.1` |
 | 8886 | VLM OCR parser | `127.0.0.1` |
+| 8805 | Egyptian TTS shim | `127.0.0.1` |
 
 ## Request flows
 

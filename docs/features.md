@@ -26,6 +26,15 @@
 - 3 retries per synthesis plus same-language/same-gender fallback voice.
 - Concurrency cap to reduce Edge websocket drops.
 
+## Egyptian dialect TTS
+
+- **NAMAA-Egyptian-TTS** (MIT, Chatterbox multilingual fine-tune) — authentic
+  Egyptian colloquial prosody, not Modern Standard Arabic.
+- Two voices (`egy-x-FemaleNeural`, `egy-x-MaleNeural`) cloned from Edge
+  Egyptian reference clips.
+- OpenAI-compatible surface on port 8805; Edge ar-EG fallback on failure.
+- CPU-only: ~24 s warm per clip, model stays warm in memory.
+
 ## Speech recognition
 
 - Local `faster-whisper` `small` model, CPU int8.

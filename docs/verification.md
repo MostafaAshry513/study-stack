@@ -127,6 +127,15 @@ Requirement: `"a 2-scene mini lesson about the water cycle in Egyptian Arabic, �
 
 **Narrator pinning:** the app persists the last voice you pick as the global narrator and pins it onto the teacher when language and gender match. If your teacher lands on a non-Egyptian voice, switch the global narrator voice once (Settings → voices) to an `ar-EG` voice.
 
+## Egyptian dialect TTS
+
+`POST /api/generate/tts` with `egy-x-FemaleNeural` / `egy-x-MaleNeural`:
+
+- HTTP 200, WAV audio (24 kHz mono PCM).
+- Whisper ASR round-trip: *"أهلا بكم يا جماعة النهر ده هنشع دورة المية في الطبيعة"* —
+  intelligible Egyptian dialect confirmed.
+- Cold start ~67 s (model load); warm clips ~24 s.
+
 ## Capabilities
 
 ```json

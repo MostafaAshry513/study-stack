@@ -30,6 +30,12 @@ with av.open(input_file, mode="r") as container:
 
 A cleaner long-term fix is to pin a compatible `av` version or upgrade `faster-whisper`.
 
+## Egyptian TTS slow first clip
+
+The NAMAA model loads on the service's first request (~67 s cold start) and
+stays warm (~4 GB RSS). Warm clips take ~24 s on CPU. If the first classroom
+narration clips time out, wait for the model load, then regenerate.
+
 ## PDFium thread safety
 
 PDFium is not thread-safe. The OCR shim renders pages sequentially and opens a fresh `PdfDocument` per page. OCR workers run after rendering.

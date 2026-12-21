@@ -6,12 +6,16 @@
 | `edge-tts-shim/` | 8801 | OpenAI Speech API → Edge neural voices, 131 voices, Syriac transliteration |
 | `whisper-asr/` | 8803 | OpenAI Transcriptions API → faster-whisper |
 | `vlm-ocr/` | 8886 | MinerU-compatible `/file_parse` → OCRia-nano, VLM fallback, Syriac OCR |
+| `egyptian-tts/` | 8805 | Authentic Egyptian dialect TTS → NAMAA-Egyptian-TTS (Chatterbox) |
 
 ## Run manually
 
 ```bash
 # Image shim
 cd image-shim && node server.mjs
+
+# Egyptian TTS shim
+python3 -m uvicorn server:app --app-dir egyptian-tts --host 127.0.0.1 --port 8805
 
 # TTS shim
 cd edge-tts-shim && npm install && node server.mjs
